@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<<head>
+  <meta charset="UTF-8" />
+  <title><%= titulo %></title>
+  <!-- 👇 ADICIONE ESTA LINHA -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/css/output.css" />
+</head>
+<body class="bg-app">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1 class="topbar-title">BOSTON 5.0</h1>
+        <span class="brand-pill" style="font-size: 22px;">Controle de Pagamentos</span>
+    </div>
+  </header>
+
+  <% if (error) { %>
+    <div class="alert-error"><%= error %></div>
+  <% } %>
+
+  <main class="main-wrapper">
+    <section class="card-grid">
+      <% usuarios.forEach(u => { %>
+        <button
+          type="button"
+          class="user-card glass"
+          onclick="abrirModal('<%= u.id %>', '<%= u.nome %>')"
+        >
+          <div class="user-avatar">
+            <%= u.nome.charAt(0).toUpperCase() %>
+          </div>
+          <div>
+            <p class="user-name"><%= u.nome %></p>
+            <p class="user-caption">Toque para informar sua senha</p>
+          </div>
+        </button>
+      <% }) %>
+    </section>
+  </main>
+
+  <!-- MODAL LOGIN -->
+  <div id="modal-login" class="modal-backdrop hidden">
+    <div class="modal glass">
+      <h2 class="modal-title">Olá, <span id="modal-user-nome"></span> 👋</h2>
+      <p class="modal-subtitle">Digite sua senha para entrar no BOSTON 5.0.</p>
+
+      <form method="POST" action="/login" class="modal-form">
+        <input type="hidden" name="userId" id="modal-user-id" />
+
+        <label class="field-label">Senha</label>
+        <input
+          type="password"
+          name="senha"
+          class="input"
+          placeholder="Informe sua senha"
+          required
+        />
+
+        <button type="submit" class="btn-primary">
+          Entrar
+        </button>
+
+        <button type="button" class="btn-secondary mt-2" onclick="fecharModal()">
+          Cancelar
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function abrirModal(id, nome) {
+      document.getElementById("modal-user-id").value = id;
+      document.getElementById("modal-user-nome").innerText = nome;
+      document.getElementById("modal-login").classList.remove("hidden");
+    }
+
+    function fecharModal() {
+      document.getElementById("modal-login").classList.add("hidden");
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= titulo %></title>
+  <!-- 👇 ADICIONE ESTA LINHA -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/css/output.css" />
+</head>
+<body class="bg-app">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1 class="topbar-title">Pagamentos do grupo</h1>
+      <p class="topbar-subtitle">
+        Aqui você visualiza todos os pagamentos registrados por cada participante.
+      </p>
+    </div>
+    <div class="topbar-right">
+      <a href="/dashboard" class="link">Voltar ao painel</a>
+      <a href="/logout" class="link-secondary">Sair</a>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+    <section class="glass" style="padding: 1.2rem 1.5rem;">
+      <h2 class="summary-title">Registros de pagamento</h2>
+      <p class="summary-subtitle">
+        Todos os participantes podem visualizar estes registros.
+      </p>
+
+      <div style="overflow-x: auto; margin-top: 1rem;">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Mês</th>
+              <th>Valor (R$)</th>
+              <th>Data do pagamento</th>
+              <th>Comprovante</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (pagamentos.length === 0) { %>
+              <tr class="row">
+                <td colspan="5">Nenhum pagamento registrado ainda.</td>
+              </tr>
+            <% } %>
+            <% pagamentos.forEach(p => { %>
+              <tr class="row">
+                <td><%= p.nome %></td>
+                <td><%= p.mes %></td>
+                <td>R$ <%= p.valor.toFixed(2).replace(".", ",") %></td>
+                <td><%= new Date(p.data_pagamento).toLocaleString("pt-BR") %></td>
+                <td>
+                  <% if (p.comprovante) { %>
+                    <a href="/uploads/<%= p.comprovante %>" target="_blank" class="link">
+                      Ver comprovante
+                    </a>
+                  <% } else { %>
+                    — sem comprovante —
+                  <% } %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

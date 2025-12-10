@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= titulo %></title>
+  <!-- 👇 ADICIONE ESTA LINHA -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/css/output.css" />
+</head>
+
+<body class="bg-app">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1 class="topbar-title">Painel de Pagamentos</h1>
+      <p class="topbar-subtitle">
+        Olá, <strong><%= user.nome %></strong>. Aqui estão seus pagamentos da viagem.
+      </p>
+    </div>
+
+    <div class="topbar-right">
+      <a href="/pagamentos" class="link">Pagamentos do grupo</a>
+      <a href="/logout" class="link-secondary">Sair</a>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+    <!-- Resumo -->
+    <section class="parcel-summary glass">
+      <div class="summary-main">
+        <h2 class="summary-title">Resumo das parcelas</h2>
+        <p class="summary-subtitle">
+          Cada cartão representa 1 dos 5 pagamentos da viagem.
+        </p>
+      </div>
+      <div class="summary-badges">
+        <span class="status-pill status-pending">Aguardando envio</span>
+        <span class="status-pill status-paid">Comprovante / pagamento enviado</span>
+      </div>
+    </section>
+
+    <!-- GRID DE PARCELAS -->
+    <section class="card-grid">
+      <% const mesesFixos = ["Dezembro/25","Janeiro/26","Fevereiro/26","Março/26","Abril/26"]; %>
+      <% mesesFixos.forEach((m, idx) => { 
+           const pago = pagamentos.find(p => p && p.mes === m && p.id_usuario === user.id);
+           const parcelaNumero = idx + 1;
+      %>
+        <div class="month-card glass">
+          <div class="month-header">
+            <div>
+              <p class="month-label">Parcela <%= parcelaNumero %> de 5</p>
+              <h2 class="month-title">
+                <span><%= m %></span>
+                <% if (pago) { %>
+                  <button class="delete-icon"
+                          onclick="abrirModalDelete('<%= m %>')"
+                          title="Excluir comprovante/pagamento">
+                    🗑
+                  </button>
+                <% } %>
+              </h2>
+            </div>
+            <div>
+              <% if (pago) { %>
+                <span class="status-pill status-paid">Registrado</span>
+              <% } else { %>
+                <span class="status-pill status-pending">Aguardando envio</span>
+              <% } %>
+            </div>
+          </div>
+
+          <% if (pago) { %>
+            <div class="month-body">
+              <p class="month-info">
+                <span class="check-icon">✔</span>
+                <span>
+                  Valor pago:
+                  <strong>R$ <%= pago.valor.toFixed(2).replace(".", ",") %></strong><br />
+                  Data:
+                  <span class="month-date">
+                    <%= new Date(pago.data_pagamento).toLocaleString("pt-BR") %>
+                  </span>
+                </span>
+              </p>
+
+              <% if (pago.comprovante) { %>
+                <a
+                  href="/uploads/<%= pago.comprovante %>"
+                  target="_blank"
+                  class="link"
+                >
+                  Ver comprovante anexado
+                </a>
+              <% } else { %>
+                <p class="no-proof">Pagamento confirmado sem comprovante.</p>
+              <% } %>
+            </div>
+          <% } else { %>
+            <div class="month-body">
+              <p class="month-info">
+                <span class="dot"></span>
+                Nenhum comprovante ou pagamento foi registrado ainda para este mês.
+              </p>
+
+              <!-- Confirmar sem comprovante -->
+              <form action="/confirmar" method="POST" class="upload-form">
+                <input type="hidden" name="mes" value="<%= m %>" />
+
+                <label class="field-label">Valor pago (R$)</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  name="valor"
+                  class="input"
+                  placeholder="Ex: 125,00"
+                  required
+                />
+
+                <button type="submit" class="btn-confirmar">
+                  Confirmar pagamento sem comprovante
+                </button>
+              </form>
+
+              <div class="or-separator">— ou —</div>
+
+              <!-- Enviar comprovante -->
+              <form
+                action="/upload"
+                method="POST"
+                enctype="multipart/form-data"
+                class="upload-form"
+              >
+                <input type="hidden" name="mes" value="<%= m %>" />
+
+                <label class="field-label">Valor pago (R$)</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  name="valor"
+                  class="input"
+                  placeholder="Ex: 125,00"
+                  required
+                />
+
+                <label class="field-label">Comprovante (PDF ou imagem)</label>
+                <input
+                  type="file"
+                  name="comprovante"
+                  class="file-input"
+                  accept=".pdf,image/*"
+                  required
+                />
+
+                <button type="submit" class="btn-primary w-full">
+                  Anexar comprovante desta parcela
+                </button>
+              </form>
+            </div>
+          <% } %>
+        </div>
+      <% }) %>
+    </section>
+  </main>
+
+  <!-- MODAL DE EXCLUSÃO -->
+  <div id="modal-delete" class="modal-backdrop hidden">
+    <div class="modal glass">
+      <h2 class="modal-title">Excluir registro</h2>
+      <p class="modal-subtitle">
+        Tem certeza que deseja excluir o comprovante / pagamento desta parcela?
+      </p>
+
+      <form method="POST" action="/delete">
+        <input type="hidden" name="mes" id="delete-mes" />
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="fecharModalDelete()">
+            Cancelar
+          </button>
+          <button type="submit" class="btn-primary">
+            Excluir
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function abrirModalDelete(mes) {
+      document.getElementById("delete-mes").value = mes;
+      document.getElementById("modal-delete").classList.remove("hidden");
+    }
+
+    function fecharModalDelete() {
+      document.getElementById("modal-delete").classList.add("hidden");
+    }
+  </script>
+</body>
+</html>

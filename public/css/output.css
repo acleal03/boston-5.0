@@ -1,0 +1,626 @@
+/* ==========================================================
+   BOSTON 5.0 – GLASS UI PREMIUM
+   ========================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Fundo geral */
+.bg-app {
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #1d4ed8 0, transparent 50%),
+              radial-gradient(circle at bottom right, #7c3aed 0, transparent 55%),
+              #0f172a;
+  color: #f9fafb;
+}
+
+/* Topbar */
+.topbar {
+  padding: 1.5rem 1rem;
+  max-width: 96rem;
+  margin: 0 auto 1.5rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #f9fafb;
+  margin: 0;
+}
+
+.topbar-subtitle {
+  margin: 0.2rem 0 0 0;
+  font-size: 0.9rem;
+  color: #cbd5f5;
+}
+
+.topbar-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar-right {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  text-align: right;
+}
+
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(191, 219, 254, 0.7);
+  font-size: 0.8rem;
+  color: #e5e7eb;
+  background: rgba(15, 23, 42, 0.5);
+}
+
+/* Links */
+.link {
+  color: #bfdbfe;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-secondary {
+  color: #e5e7eb;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Alerta de erro */
+.alert-error {
+  text-align: center;
+  color: #fecaca;
+  background: rgba(127, 29, 29, 0.45);
+  border: 1px solid rgba(248, 113, 113, 0.6);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+  max-width: 24rem;
+  margin: 0.5rem auto 1.5rem auto;
+}
+
+/* Wrapper principal */
+.main-wrapper {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 1rem 3rem 1rem;
+}
+
+/* Glass card */
+.glass {
+  background: rgba(15, 23, 42, 0.72);
+  border-radius: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(18px);
+}
+
+/* Grid genérico */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Card do usuário (login) */
+.user-card {
+  border: none;
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.user-card:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 22px 50px rgba(15, 23, 42, 0.9);
+  border-color: rgba(129, 140, 248, 0.85);
+}
+
+.user-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f9fafb;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.user-name {
+  margin: 0;
+  color: #e5e7eb;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.user-caption {
+  margin: 0.1rem 0 0 0;
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+/* Modal genérico */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+  z-index: 50;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.modal {
+  max-width: 380px;
+  width: 100%;
+  padding: 1.75rem 1.5rem 1.4rem 1.5rem;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #e5e7eb;
+}
+
+.modal-subtitle {
+  font-size: 0.9rem;
+  color: #9ca3af;
+  margin: 0.4rem 0 1.2rem 0;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+/* Campos e botões */
+.field-label {
+  font-size: 0.82rem;
+  color: #cbd5f5;
+}
+
+.input {
+  width: 100%;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background: rgba(15, 23, 42, 0.6);
+  color: #f9fafb;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.input:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.5);
+  outline: none;
+}
+
+.file-input {
+  font-size: 0.9rem;
+  color: #e5e7eb;
+}
+
+.btn-primary {
+  border: none;
+  border-radius: 999px;
+  padding: 0.6rem 1.2rem;
+  background: linear-gradient(to right, #2563eb, #7c3aed);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.5);
+}
+
+.btn-secondary {
+  border: 1px solid rgba(148, 163, 184, 0.65);
+  background: transparent;
+  color: #e5e7eb;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mt-2 {
+  margin-top: 0.5rem;
+}
+
+.w-full {
+  width: 100%;
+}
+
+/* Resumo de parcelas */
+.parcel-summary {
+  padding: 1rem 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.summary-title {
+  font-size: 1rem;
+  margin: 0;
+  color: #e5e7eb;
+}
+
+.summary-subtitle {
+  margin: 0.2rem 0 0 0;
+  color: #9ca3af;
+  font-size: 0.85rem;
+}
+
+.summary-badges {
+  display: flex;
+  gap: 0.4rem;
+}
+
+/* Status pills */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.7rem;
+  font-size: 0.75rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.status-pending {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(15, 23, 42, 0.55);
+  color: #f1f5f9;
+}
+
+.status-paid {
+  border-color: rgba(22, 163, 74, 0.45);
+  background: rgba(34, 197, 94, 0.2);
+  color: #bbf7d0;
+}
+
+/* Card mensal */
+.month-card {
+  padding: 1.3rem 1.2rem 1.2rem 1.2rem;
+}
+
+.month-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+}
+
+.month-title {
+  margin: 0.15rem 0 0 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #e5e7eb;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.month-label {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.month-info {
+  display: flex;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  margin-bottom: 0.8rem;
+}
+
+.month-date {
+  color: #9ca3af;
+  font-size: 0.8rem;
+}
+
+.check-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.25);
+  color: #4ade80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #fbbf24;
+}
+
+.no-proof {
+  font-size: 0.85rem;
+  color: #d1d5db;
+}
+
+.or-separator {
+  text-align: center;
+  margin: 0.8rem 0;
+  color: #9ca3af;
+}
+
+/* Ícone de exclusão */
+.delete-icon {
+  color: #ffffff !important;
+  font-size: 1.4rem;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  margin-left: 10px;
+  opacity: 0.9;
+  transition: 0.2s ease-in-out;
+}
+
+.delete-icon:hover {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+/* Form de upload */
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+/* Modal ações */
+.modal-actions {
+  margin-top: 1.2rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+/* Tabela de pagamentos */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 0.7rem;
+  font-size: 0.85rem;
+}
+
+.table th {
+  text-align: left;
+  font-weight: 600;
+  color: #e5e7eb;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.6);
+}
+
+.table .row:nth-child(even) {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Botão confirmar (Azul → Roxo) */
+.btn-confirmar {
+  border: none;
+  border-radius: 999px;
+  padding: 0.65rem 1.2rem;
+  background: linear-gradient(to right, #2563eb, #7c3aed);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  width: 100%;
+  display: block;
+  margin-bottom: 0.7rem;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.12s ease;
+}
+
+.btn-confirmar:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+  box-shadow: 0 14px 28px rgba(124, 58, 237, 0.45);
+}
+
+/* ==========================================================
+   LOGIN – MOBILE SUPER PREMIUM (AUMENTADO)
+   ========================================================== */
+
+@media (max-width: 640px) {
+
+  /* Centralizar melhor todo o conteúdo */
+  .main-wrapper {
+    padding: 1.5rem;
+    margin-top: 1.2rem;
+  }
+
+  /* TÍTULOS maiores */
+  .topbar-title {
+    font-size: 2rem;
+    text-align: center;
+    width: 100%;
+  }
+
+  .topbar-subtitle {
+    font-size: 1.25rem;
+    text-align: center;
+    width: 100%;
+    margin-bottom: 1.8rem;
+  }
+
+  /* GRID em uma coluna */
+  .card-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+  }
+
+  /* CARD DO USUÁRIO – MUITO MAIOR */
+  .user-card {
+    width: 100%;
+    padding: 2rem 1.6rem;
+    border-radius: 1.6rem;
+    background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(22px);
+    box-shadow: 0 16px 38px rgba(0,0,0,0.45);
+    gap: 1.8rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  /* Efeito ao tocar */
+  .user-card:active {
+    transform: scale(0.96);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+  }
+
+  /* AVATAR maior */
+  .user-avatar {
+    width: 95px;
+    height: 95px;
+    font-size: 2.4rem;
+    border-radius: 999px;
+    background: linear-gradient(150deg, #3b82f6, #8b5cf6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fafafa;
+    font-weight: 700;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+  }
+
+  /* Nome bem maior */
+  .user-name {
+    font-size: 1.65rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  /* Subtexto maior */
+  .user-caption {
+    font-size: 1.1rem;
+    opacity: 0.85;
+  }
+
+  /* Modal maior e mais confortável */
+  .modal {
+    border-radius: 1.6rem !important;
+    padding: 2rem 1.6rem !important;
+  }
+
+  .modal-title {
+    font-size: 1.6rem;
+  }
+
+  .modal-subtitle {
+    font-size: 1.2rem;
+  }
+
+  .input {
+    font-size: 1.3rem;
+    padding: 0.85rem 1rem;
+    border-radius: 0.9rem;
+  }
+
+  .btn-primary {
+    padding: 1rem 1.2rem;
+    font-size: 1.3rem;
+    border-radius: 1.1rem;
+  }
+}
+
+/* ==========================================================
+   DASHBOARD – CARDS EM 1 COLUNA (MOBILE)
+   ========================================================== */
+
+@media (max-width: 640px) {
+
+  /* Força o painel de pagamento a usar 1 coluna apenas */
+  .card-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.6rem !important;
+  }
+
+  /* Cards maiores e mais bonitos */
+  .month-card {
+    padding: 1.8rem 1.4rem !important;
+    border-radius: 1.4rem !important;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 14px 34px rgba(0,0,0,0.35);
+  }
+
+  .month-title {
+    font-size: 1.35rem !important;
+  }
+
+  .month-label {
+    font-size: 1rem !important;
+  }
+
+  .month-info {
+    font-size: 1.15rem !important;
+  }
+
+  .btn-primary,
+  .btn-confirmar {
+    font-size: 1.2rem !important;
+    padding: 1rem 1.4rem !important;
+    border-radius: 1.1rem;
+  }
+
+}
+
+
+

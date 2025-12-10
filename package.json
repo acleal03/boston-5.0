@@ -1,0 +1,16 @@
+{
+  "name": "boston-5-0-json",
+  "version": "1.0.0",
+  "description": "BOSTON 5.0 - Controle de Pagamentos da viagem",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "initdb": "node create_tables.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "ejs": "^3.1.9",
+    "express-session": "^1.17.3",
+    "multer": "1.4.5-lts.1"
+  }
+}
